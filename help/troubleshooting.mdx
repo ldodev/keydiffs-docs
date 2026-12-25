@@ -29,8 +29,8 @@ description: "Fixes for the web app and the MCP server."
 ## MCP server
 
 <AccordionGroup>
-  <Accordion title="npx keydiffs seems to hang">
-    That's normal in a terminal. It's waiting for an agent to connect. [Add it to your agent](/agents/install) instead.
+  <Accordion title="npx keydiffs only shows instructions">
+    That's all it does in a terminal. Once you've [added it to your agent](/agents/install), the agent starts the server itself.
   </Accordion>
   <Accordion title="The server doesn't start">
     Check that `node --version` says 22 or newer. If you use a version manager, a desktop app may not see the same Node as your terminal. Put the full path to `npx` in the config, which `which npx` prints.
