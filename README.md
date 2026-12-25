@@ -16,7 +16,9 @@ mint validate
 mint broken-links --check-anchors
 ```
 
-Once the repository is connected to Mintlify, every push to `main` publishes the site.
+Every push to `main` publishes to [keydiffs.com/docs](https://keydiffs.com/docs).
+
+Mintlify adds `/docs` to links, images and videos by itself, but not to a video's `poster`, so write that one out in full: `poster="/docs/media/hero.webp"`.
 
 ## Where things are
 
