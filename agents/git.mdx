@@ -1,0 +1,46 @@
+---
+title: "Changes from git"
+sidebarTitle: "Git changes"
+description: "How the server finds a change, and how to point it at the right one."
+---
+
+The server can read both sides of a change from git, so the agent never has to retype your code. It works on one file at a time.
+
+## What gets compared
+
+By default, your last commit is **Before** and the file as it is now is **After**. You can name any other commit, branch or tag:
+
+| You want | Before (`from`) | After (`to`) |
+| --- | --- | --- |
+| Uncommitted changes | `HEAD`, the default | Leave out |
+| The last commit | `HEAD~1` | `HEAD` |
+| This branch against main | `main` | `HEAD` |
+| Between two releases | `v1.0.0` | `v1.1.0` |
+
+## One change at a time
+
+The video is cropped to the change, with three lines of context either side. If the file changed in several places, the server lists them and the agent picks one:
+
+```text
+lib/scene.ts changed in 4 places. A video shows one well, so pick one:
+from_lines "1-4", to_lines "1-5"
+from_lines "14-24", to_lines "15-46"
+from_lines "28-34", to_lines "50-56"
+from_lines "57-63", to_lines "79-85"
+```
+
+Agents handle this themselves. To choose, tell it which part you mean, such as "the change to `BACKDROPS`".
+
+Each side can be up to 120 lines, and [under 30 reads best](/help/tips#keep-it-short).
+
+## Which repository
+
+The server looks in the folder it was started from. Agents you run inside a project, like Claude Code, need nothing more.
+
+Apps that aren't tied to a project, like Claude Desktop, need the full path:
+
+> Make a video of my change to `src/cart.ts` in `/Users/me/code/shop`
+
+## New files
+
+A brand new file has no old version to read, and git doesn't know about files you haven't added. In both cases, ask the agent to send the code itself.

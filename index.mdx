@@ -1,0 +1,40 @@
+---
+title: "Introduction"
+description: "KeyDiffs turns a code change into a short video of the old code morphing into the new."
+---
+
+<Frame caption="An effect that didn't need to be one, in 4.8 seconds.">
+  <video autoPlay muted loop playsInline src="/media/hero.mp4" poster="/media/hero.webp" aria-label="React code morphing from a useEffect to a single reduce call" alt="React code morphing from a useEffect to a single reduce call" />
+</Frame>
+
+A diff shows what changed. KeyDiffs shows it happening: names slide to their new places, old lines fade out and new ones arrive. Use it in pull requests, release notes, talks and posts.
+
+It's free and [open source](https://github.com/ldodev/keydiffs).
+
+## Two ways to use it
+
+<Columns cols={2}>
+  <Card title="Web app" icon="app-window" href="/quickstart" cta="Make your first video">
+    Paste your code before and after, pick a theme and export.
+  </Card>
+  <Card title="MCP server" icon="bot" href="/agents/overview" cta="Add it to your agent">
+    Ask Claude, Cursor or another AI agent for a video of your change.
+  </Card>
+</Columns>
+
+## What you get
+
+<Columns cols={2}>
+  <Card title="MP4 up to 4K, or GIF" icon="clapperboard" href="/web/export">
+    60 frames a second, in four shapes from landscape to story.
+  </Card>
+  <Card title="12 themes" icon="palette" href="/reference/themes">
+    Each one sets the syntax colours and a matching backdrop.
+  </Card>
+  <Card title="31 languages" icon="code" href="/reference/languages">
+    Detected from the file name or the code itself.
+  </Card>
+  <Card title="Private by design" icon="lock" href="/reference/how-it-works#where-your-code-goes">
+    There's no backend. Rendering happens on your own machine.
+  </Card>
+</Columns>

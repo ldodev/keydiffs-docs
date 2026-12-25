@@ -1,0 +1,36 @@
+---
+title: "Export"
+description: "Save an MP4 or GIF, and pick the right size."
+---
+
+Press **Export** or <kbd>⌘E</kbd>, choose a format and size, then press **Export MP4** or **Export GIF**. The file downloads when it's done. You can cancel part way through.
+
+<Frame>
+  <img src="/images/export.webp" alt="The Export panel, set to MP4 in HD at 1920 by 1080, 60 frames a second and 3.6 seconds" />
+</Frame>
+
+## MP4 or GIF
+
+| | MP4 | GIF |
+| --- | --- | --- |
+| **Best for** | Social posts, slides, release notes | READMEs, and anywhere video won't play |
+| **Frames a second** | 60 | 33 |
+| **Sizes** | HD and 4K | Small, Medium and Large |
+| **Colours** | Full | Up to 256, so gradients look rougher |
+| **Loops by itself** | Depends on the player | Yes |
+
+## Sizes
+
+In pixels, for each [shape](/web/look#shape):
+
+| Size | Landscape | Square | Portrait | Story |
+| --- | --- | --- | --- | --- |
+| **MP4 HD** | 1920 × 1080 | 1080 × 1080 | 1080 × 1350 | 1080 × 1920 |
+| **MP4 4K** | 3840 × 2160 | 2160 × 2160 | 2160 × 2700 | 2160 × 3840 |
+| **GIF Small** | 640 × 360 | 360 × 360 | 360 × 450 | 360 × 640 |
+| **GIF Medium** | 960 × 540 | 540 × 540 | 540 × 676 | 540 × 960 |
+| **GIF Large** | 1280 × 720 | 720 × 720 | 720 × 900 | 720 × 1280 |
+
+## Browser support
+
+MP4 export uses your browser's own video encoder. If it can't make H.264, you get a WebM file instead. If it can't encode video at all, KeyDiffs says so and you can still export a GIF.

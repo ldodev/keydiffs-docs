@@ -1,0 +1,41 @@
+---
+title: "Motion and timing"
+sidebarTitle: "Motion"
+description: "Set how the code moves and how long it takes."
+---
+
+Open **Motion** in the bottom bar.
+
+## Easing
+
+Easing is the feel of the movement.
+
+<Columns cols={3}>
+  <Frame caption="**Smooth** speeds up and slows down gently">
+    <video autoPlay muted loop playsInline src="/media/easing/smooth.mp4" poster="/media/easing/smooth.webp" aria-label="CSS morphing with smooth easing" alt="CSS morphing with smooth easing" />
+  </Frame>
+  <Frame caption="**Snappy** waits, then moves fast">
+    <video autoPlay muted loop playsInline src="/media/easing/snappy.mp4" poster="/media/easing/snappy.webp" aria-label="CSS morphing with snappy easing" alt="CSS morphing with snappy easing" />
+  </Frame>
+  <Frame caption="**Springy** overshoots a little and settles">
+    <video autoPlay muted loop playsInline src="/media/easing/springy.mp4" poster="/media/easing/springy.webp" aria-label="CSS morphing with springy easing" alt="CSS morphing with springy easing" />
+  </Frame>
+</Columns>
+
+## Timing
+
+| Setting | What it does | Range | Starts at |
+| --- | --- | --- | --- |
+| Morph | How long the change takes | 0.4 to 3 seconds | 1.2 seconds |
+| Pause on each side | How long Before and After hold still | 0.4 to 4 seconds | 1.2 seconds |
+| Loop back to Before | Plays the change in reverse at the end | On or off | Off |
+
+The defaults make a 3.6 second video: a pause, the morph, and another pause.
+
+<Note>
+  Turn on **Loop back to Before** for GIFs and anything that repeats. The end then meets the start, so there's no jump.
+</Note>
+
+## Check a moment
+
+Drag the timeline to move through the animation by hand. Its lines show where each row of code goes: red ones end where a line is removed, and green ones begin where a line is added.

@@ -1,0 +1,50 @@
+---
+title: "How it works"
+description: "What happens between pasting two pieces of code and getting a video."
+---
+
+<Steps>
+  <Step title="Highlight">
+    [Shiki](https://shiki.style) colours both sides, using the same grammars as VS Code.
+  </Step>
+  <Step title="Match">
+    KeyDiffs splits the code into words and symbols and pairs each one with its best match on the other side. Distinctive names count for the most, and brackets for the least.
+  </Step>
+  <Step title="Move">
+    Matched pieces slide to their new places. Everything else fades out or in.
+  </Step>
+  <Step title="Draw">
+    Each frame is drawn to a canvas. The preview and both exporters share this step, so the file matches what you see.
+  </Step>
+  <Step title="Encode">
+    The web app uses your browser's video encoder through [Mediabunny](https://mediabunny.dev). The MCP server uses ffmpeg. GIFs are encoded in JavaScript in both.
+  </Step>
+</Steps>
+
+## Where your code goes
+
+**In the web app, nowhere.** The page is static, and highlighting, animation and encoding all run in your browser. Your work is saved in that browser's storage.
+
+**With the MCP server, only to your agent.** Videos are drawn on your computer. The agent sees the code and the preview picture, and its provider's privacy terms apply.
+
+## Work on it
+
+The app and the MCP server live in one repository. To run the app:
+
+```bash
+git clone https://github.com/ldodev/keydiffs.git
+cd keydiffs
+npm install
+npm run dev
+```
+
+A new theme is one entry in `lib/themes.ts`, and a new language is one line in `lib/languages.ts`. The [README](https://github.com/ldodev/keydiffs#how-it-works) lists what each file does.
+
+<Columns cols={2}>
+  <Card title="Source code" icon="git-branch" href="https://github.com/ldodev/keydiffs">
+    The app and the MCP server, under the MIT licence.
+  </Card>
+  <Card title="Issues" icon="message-circle" href="https://github.com/ldodev/keydiffs/issues">
+    Report a bug or suggest a theme or language.
+  </Card>
+</Columns>

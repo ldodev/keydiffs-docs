@@ -1,0 +1,72 @@
+---
+title: "render_diff"
+description: "Makes a video or GIF of a code change and saves it to disk."
+---
+
+import Source from "/snippets/source.mdx";
+import Look from "/snippets/look.mdx";
+import Motion from "/snippets/motion.mdx";
+
+<RequestExample>
+```json From git
+{
+  "git": { "file": "src/cart.ts" },
+  "theme": "tokyo-night",
+  "output_path": "/Users/me/Desktop/cart.mp4"
+}
+```
+
+```json From code
+{
+  "before": "let x = 1",
+  "after": "const x = 1",
+  "filename": "x.ts",
+  "format": "gif",
+  "loop_back": true
+}
+```
+</RequestExample>
+
+<ResponseExample>
+```text Result wrap
+Saved /Users/me/Desktop/cart.mp4
+1920×1080, 3.6s, 1.5 MB. TypeScript, 8 lines removed and 4 added.
+The picture shows four moments from it, in order.
+```
+</ResponseExample>
+
+Your agent fills these in for you. They're here for when you want to know what's possible, or you're calling the server from your own code.
+
+## The change
+
+<Source />
+
+## The file
+
+<ResponseField name="format" type="string" default="mp4">
+  `mp4` or `gif`. MP4 needs [ffmpeg](/agents/install#ffmpeg).
+</ResponseField>
+
+<ResponseField name="size" type="string" default="medium">
+  `small`, `medium` or `large`. For MP4, `medium` is HD and `large` is 4K, and `small` gives you HD too. For GIF, they're a third, half and two thirds of HD. See [sizes in pixels](/web/export#sizes).
+</ResponseField>
+
+<ResponseField name="output_path" type="string">
+  Where to save the file. It has to end in `.mp4` or `.gif` to match `format`. Without it, the file goes to a `keydiffs` folder in your system's temporary folder.
+</ResponseField>
+
+## The look
+
+<Look />
+
+## The motion
+
+<Motion />
+
+## What comes back
+
+1. **Text** with the saved path, dimensions, length and file size. It also warns if the code will be hard to read.
+2. **A picture** of four moments from the video.
+3. **A resource link** such as `keydiffs://renders/1.mp4`, which clients can read to get the file itself. It lasts until the server stops.
+
+Clients that ask for progress get it as frames are drawn. Cancelling stops the render and leaves no file behind.

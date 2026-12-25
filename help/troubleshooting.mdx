@@ -1,0 +1,57 @@
+---
+title: "Troubleshooting"
+description: "Fixes for the web app and the MCP server."
+---
+
+## Web app
+
+<AccordionGroup>
+  <Accordion title="This browser can't encode video">
+    MP4 export needs a browser with a built-in video encoder. Use a recent version of Chrome, Edge or Safari, or export a GIF, which works everywhere.
+  </Accordion>
+  <Accordion title="This browser can't encode video at this size">
+    Some computers can't encode 4K. Choose HD or export a GIF.
+  </Accordion>
+  <Accordion title="I got a WebM file instead of an MP4">
+    Your browser can't make H.264 video, which is common on Linux. WebM plays in browsers but not everywhere else. For an MP4, export from another browser or use the [MCP server](/agents/overview).
+  </Accordion>
+  <Accordion title="The colours look wrong for my language">
+    The language was probably guessed wrong. Give the file a name with the right extension, or choose it from the language menu in the bottom bar.
+  </Accordion>
+  <Accordion title="Couldn't load that theme or language">
+    Themes and languages load when you first use them. Check your connection and pick it again.
+  </Accordion>
+  <Accordion title="My code is gone">
+    Work is saved in the browser you made it in. Private windows and clearing site data both lose it.
+  </Accordion>
+</AccordionGroup>
+
+## MCP server
+
+<AccordionGroup>
+  <Accordion title="npx keydiffs seems to hang">
+    That's normal in a terminal. It's waiting for an agent to connect. [Add it to your agent](/agents/install) instead.
+  </Accordion>
+  <Accordion title="The server doesn't start">
+    Check that `node --version` says 22 or newer. If you use a version manager, a desktop app may not see the same Node as your terminal. Put the full path to `npx` in the config, which `which npx` prints.
+  </Accordion>
+  <Accordion title="MP4 needs ffmpeg, which isn't installed">
+    [Install ffmpeg](/agents/install#ffmpeg) or ask for a GIF. You don't need to restart the server afterwards. If it is installed, set `FFMPEG_PATH`.
+  </Accordion>
+  <Accordion title="This ffmpeg can't encode H.264">
+    Some builds leave H.264 out. Install one that includes `libx264`, or ask for a GIF.
+  </Accordion>
+  <Accordion title="git doesn't track a file">
+    The file is new, or the server is looking in another folder. Give the agent the full path to the repository, or ask it to [send the code itself](/agents/git#new-files).
+  </Accordion>
+  <Accordion title="The file changed in several places">
+    A video shows one change. Tell the agent [which part you want](/agents/git#one-change-at-a-time).
+  </Accordion>
+  <Accordion title="The code is over the 120 line limit">
+    Ask for a smaller part of the file, by name or by line numbers.
+  </Accordion>
+</AccordionGroup>
+
+## Still stuck?
+
+[Open an issue](https://github.com/ldodev/keydiffs/issues) with what you tried and the message you saw.

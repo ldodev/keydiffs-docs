@@ -1,0 +1,44 @@
+---
+title: "What to ask"
+description: "Prompts to copy, from a quick clip to a branded release video."
+---
+
+You don't need to know the tool names or options. Say what changed and how you'd like it to look.
+
+## Start simple
+
+<Prompt description="Your latest edits">
+Make a video of my change to src/cart.ts
+</Prompt>
+
+<Prompt description="The last commit, as a GIF">
+Make a GIF of the last commit to src/cart.ts for the README
+</Prompt>
+
+## Choose the look
+
+<Prompt description="A square video in a theme you like">
+Use keydiffs to make a square MP4 of my change to src/cart.ts in the Tokyo Night theme with springy motion. Save it to videos/cart.mp4
+</Prompt>
+
+<Prompt description="Your brand colours behind the code">
+Use keydiffs to make a video of my change to src/cart.ts with a gradient backdrop from #0f172a to #38bdf8, our brand colours.
+</Prompt>
+
+## Let the agent choose
+
+<Prompt description="The best change on a branch, for a pull request">
+Look at the changes on this branch and pick the one that best shows what it does. Preview it with keydiffs, trim it to under 30 lines, then make a looping GIF I can add to the pull request.
+</Prompt>
+
+<Prompt description="An idea, without any existing code">
+Use keydiffs to make a video showing a Python loop becoming a list comprehension.
+</Prompt>
+
+## Good to know
+
+- **It can preview first.** Ask for a preview when you're deciding on a crop or theme. It's much quicker than rendering.
+- **It never replaces a file.** If `cart.mp4` exists, you get `cart-2.mp4`.
+- **Files go to a temporary folder** unless you say where. Ask for a path if you want to keep them.
+
+Every option is listed under [`render_diff`](/agents/render-diff).

@@ -1,0 +1,38 @@
+---
+title: "MCP server"
+sidebarTitle: "Overview"
+description: "Let an AI agent turn your code changes into videos."
+---
+
+`keydiffs` is an [MCP](https://modelcontextprotocol.io) server. Add it to an agent such as Claude Code or Cursor, then ask:
+
+> Make a video of my change to `src/cart.ts`
+
+The agent finds the change in git, renders it and tells you where the file is.
+
+<Frame caption="What the agent sees: four moments from the video, so it can check its own work.">
+  <img src="/media/preview.jpg" alt="Four stills of a React component changing from an effect to a reduce call" />
+</Frame>
+
+## Tools
+
+<Columns cols={2}>
+  <Card title="render_diff" icon="clapperboard" href="/agents/render-diff">
+    Saves an MP4 or GIF and returns its path with a preview picture.
+  </Card>
+  <Card title="preview_diff" icon="images" href="/agents/preview-diff">
+    Returns just the picture, to check the crop and theme first.
+  </Card>
+</Columns>
+
+In apps that support [MCP Apps](https://modelcontextprotocol.io/extensions/apps/overview), the video also plays in the chat.
+
+## Where it runs
+
+The server runs on your computer and draws with the same code as the web app, so both make the same videos. It has no backend. Your agent does see the code and the preview picture, as it would with any tool.
+
+[Image backdrops](/web/look#backdrop) are the one thing only the web app can do for now.
+
+<Card title="Add it to your agent" icon="plug" href="/agents/install" horizontal>
+  One command or a few lines of config.
+</Card>

@@ -1,0 +1,120 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "version": 2,
+  "name": "KeyDiffs",
+  "description": "Turn a code diff into a video. Guides for the web app and the MCP server.",
+  "colors": {
+    "primary": "#b8431c",
+    "light": "#ffc799",
+    "dark": "#b8431c"
+  },
+  "logo": {
+    "light": "/logo/light.svg",
+    "dark": "/logo/dark.svg"
+  },
+  "favicon": "/favicon.svg",
+  "fonts": {
+    "family": "Instrument Sans"
+  },
+  "icons": {
+    "library": "lucide"
+  },
+  "background": {
+    "color": {
+      "light": "#ffffff",
+      "dark": "#0f0d0c"
+    }
+  },
+  "styling": {
+    "codeblocks": {
+      "theme": {
+        "light": "github-light",
+        "dark": "vesper"
+      }
+    }
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Guides",
+        "groups": [
+          {
+            "group": "Get started",
+            "pages": ["index", "quickstart"]
+          },
+          {
+            "group": "Web app",
+            "pages": ["web/code", "web/look", "web/motion", "web/export", "web/shortcuts"]
+          },
+          {
+            "group": "Help",
+            "pages": ["help/tips", "help/troubleshooting"]
+          }
+        ]
+      },
+      {
+        "tab": "MCP server",
+        "groups": [
+          {
+            "group": "Set up",
+            "pages": ["agents/overview", "agents/install"]
+          },
+          {
+            "group": "Use",
+            "pages": ["agents/prompts", "agents/git"]
+          },
+          {
+            "group": "Tools",
+            "pages": ["agents/render-diff", "agents/preview-diff"]
+          }
+        ]
+      },
+      {
+        "tab": "Reference",
+        "groups": [
+          {
+            "group": "Reference",
+            "pages": ["reference/themes", "reference/languages", "reference/how-it-works"]
+          }
+        ]
+      }
+    ]
+  },
+  "navbar": {
+    "links": [
+      { "label": "npm", "href": "https://www.npmjs.com/package/keydiffs" },
+      { "type": "github", "href": "https://github.com/ldodev/keydiffs" }
+    ],
+    "primary": {
+      "type": "button",
+      "label": "Open KeyDiffs",
+      "href": "https://keydiffs.com"
+    }
+  },
+  "footer": {
+    "socials": {
+      "github": "https://github.com/ldodev/keydiffs"
+    },
+    "links": [
+      {
+        "header": "KeyDiffs",
+        "items": [
+          { "label": "Web app", "href": "https://keydiffs.com" },
+          { "label": "npm package", "href": "https://www.npmjs.com/package/keydiffs" }
+        ]
+      },
+      {
+        "header": "Project",
+        "items": [
+          { "label": "Source code", "href": "https://github.com/ldodev/keydiffs" },
+          { "label": "Report a problem", "href": "https://github.com/ldodev/keydiffs/issues" },
+          { "label": "MIT licence", "href": "https://github.com/ldodev/keydiffs/blob/main/LICENSE" }
+        ]
+      }
+    ]
+  },
+  "contextual": {
+    "options": ["copy", "view", "chatgpt", "claude"]
+  }
+}

@@ -1,0 +1,49 @@
+---
+title: "preview_diff"
+description: "Returns four stills of the animation without making a file."
+---
+
+import Source from "/snippets/source.mdx";
+import Look from "/snippets/look.mdx";
+import Motion from "/snippets/motion.mdx";
+
+<RequestExample>
+```json Example
+{
+  "git": {
+    "file": "src/cart.ts",
+    "from": "main",
+    "from_lines": "12-24",
+    "to_lines": "12-19"
+  },
+  "theme": "github-light"
+}
+```
+</RequestExample>
+
+<ResponseExample>
+```text Result wrap
+TypeScript, 8 lines removed and 4 added.
+Showing src/cart.ts, lines 12-24 at main and 12-19 at the working tree.
+```
+</ResponseExample>
+
+Use it to check the crop, size and theme before rendering. It doesn't need ffmpeg and is much quicker than making a video.
+
+It takes the same options as [`render_diff`](/agents/render-diff), apart from `format`, `size` and `output_path`.
+
+<Frame>
+  <img src="/media/preview.jpg" alt="Four stills of a React component changing from an effect to a reduce call" />
+</Frame>
+
+## The change
+
+<Source />
+
+## The look
+
+<Look />
+
+## The motion
+
+<Motion />

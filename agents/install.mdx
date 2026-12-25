@@ -1,0 +1,108 @@
+---
+title: "Install"
+description: "Add KeyDiffs to Claude Code, Claude Desktop, Cursor, VS Code, Codex or any other MCP client."
+---
+
+You need [Node.js](https://nodejs.org) 22 or newer. To make MP4s you also need [ffmpeg](#ffmpeg). GIFs work without it.
+
+## Add the server
+
+<Tabs>
+  <Tab title="Claude Code">
+    ```bash
+    claude mcp add --scope user keydiffs -- npx -y keydiffs
+    ```
+
+    `--scope user` makes it available in all your projects. To share it with your team instead, use `--scope project` and commit the `.mcp.json` it writes.
+  </Tab>
+  <Tab title="Claude Desktop">
+    Open **Settings**, then **Developer**, then **Edit Config**. Add this and restart the app:
+
+    ```json claude_desktop_config.json
+    {
+      "mcpServers": {
+        "keydiffs": { "command": "npx", "args": ["-y", "keydiffs"] }
+      }
+    }
+    ```
+  </Tab>
+  <Tab title="Cursor">
+    <a href="cursor://anysphere.cursor-deeplink/mcp/install?name=keydiffs&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsImtleWRpZmZzIl19">Add KeyDiffs to Cursor</a>, or add it by hand:
+
+    ```json ~/.cursor/mcp.json
+    {
+      "mcpServers": {
+        "keydiffs": { "type": "stdio", "command": "npx", "args": ["-y", "keydiffs"] }
+      }
+    }
+    ```
+  </Tab>
+  <Tab title="VS Code">
+    Run **MCP: Add Server** from the Command Palette, choose **NPM Package** and enter `keydiffs`. Or add it by hand:
+
+    ```json ~/.copilot/mcp-config.json
+    {
+      "mcpServers": {
+        "keydiffs": {
+          "type": "stdio",
+          "command": "npx",
+          "args": ["-y", "keydiffs"],
+          "tools": ["*"]
+        }
+      }
+    }
+    ```
+  </Tab>
+  <Tab title="Codex">
+    ```bash
+    codex mcp add keydiffs -- npx -y keydiffs
+    ```
+  </Tab>
+  <Tab title="Other">
+    Any client that can start a local (stdio) server will work. Most take this:
+
+    ```json
+    {
+      "mcpServers": {
+        "keydiffs": { "command": "npx", "args": ["-y", "keydiffs"] }
+      }
+    }
+    ```
+  </Tab>
+</Tabs>
+
+## ffmpeg
+
+KeyDiffs uses [ffmpeg](https://ffmpeg.org) to make MP4s. If it's missing, the agent is told how to install it, or to make a GIF instead.
+
+<CodeGroup>
+```bash macOS
+brew install ffmpeg
+```
+
+```bash Ubuntu and Debian
+sudo apt install ffmpeg
+```
+
+```powershell Windows
+winget install ffmpeg
+```
+</CodeGroup>
+
+If yours isn't on your `PATH`, set `FFMPEG_PATH` to the full path of the program. In Claude Code:
+
+```bash
+claude mcp add --env FFMPEG_PATH=/path/to/ffmpeg --scope user keydiffs -- npx -y keydiffs
+```
+
+## Check it works
+
+Start a new session and ask:
+
+> Use keydiffs to show `let x = 1` becoming `const x = 1`, as a GIF
+
+You should get a file path and a picture back. If not, see [troubleshooting](/help/troubleshooting#mcp-server).
+
+<Note>
+  Running `npx keydiffs` yourself in a terminal looks like it hangs. It's waiting for an agent to connect.
+</Note>

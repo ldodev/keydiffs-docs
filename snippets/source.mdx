@@ -1,0 +1,42 @@
+Send the code itself with `before` and `after`, or point to it with `git`. Not both.
+
+<ResponseField name="before" type="string">
+  The old code.
+</ResponseField>
+
+<ResponseField name="after" type="string">
+  The new code.
+</ResponseField>
+
+<ResponseField name="git" type="object">
+  Reads both sides from a git repository. See [Changes from git](/agents/git).
+
+  <Expandable title="git">
+    <ResponseField name="file" type="string" required>
+      Path to one file, relative to `repo`.
+    </ResponseField>
+    <ResponseField name="from" type="string" default="HEAD">
+      The old commit, branch or tag.
+    </ResponseField>
+    <ResponseField name="to" type="string">
+      The new commit, branch or tag. Leave it out to use the file on disk.
+    </ResponseField>
+    <ResponseField name="repo" type="string">
+      Absolute path to the repository. Defaults to the server's working directory.
+    </ResponseField>
+    <ResponseField name="from_lines" type="string">
+      Only these lines of the old file, such as `12-40`.
+    </ResponseField>
+    <ResponseField name="to_lines" type="string">
+      Only these lines of the new file.
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+<ResponseField name="filename" type="string">
+  Shown in the title bar, up to 80 characters. It also picks the language. With `git`, it defaults to the file's own name.
+</ResponseField>
+
+<ResponseField name="language" type="string">
+  A [language ID](/reference/languages). Only needed if detection gets it wrong.
+</ResponseField>
